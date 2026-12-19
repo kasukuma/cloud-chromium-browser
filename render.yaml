@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cloud-chromium-browser
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: AUTH_USERS_JSON
+        sync: false
+      - key: MAX_BROWSER_SESSIONS
+        value: "1"
+      - key: SESSION_IDLE_MINUTES
+        value: "30"
